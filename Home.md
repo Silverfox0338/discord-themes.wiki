@@ -19,29 +19,35 @@ Browse the full theme list with previews on the [main README](../blob/main/READM
 
 ## How to Install a Theme
 
-Themes in this repo are CSS files compatible with **BetterDiscord** and **Vencord**.
+Themes are compatible with **BetterDiscord** and **Vencord**. The preferred method is using the raw URL directly — no downloading required.
+
+### Getting the Raw URL
+
+1. Find your theme in the [README](../blob/main/README.md)
+2. Click on the `.css` file in the repo
+3. Click the **Raw** button in the top right
+4. Copy the URL from your browser — it will look like:
+   ```
+   https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Silver%20Themes/...
+   ```
 
 ### BetterDiscord
-1. Download the `.css` file for the theme you want
-2. Open Discord → **Settings** → **BetterDiscord** → **Themes**
-3. Click **Open Themes Folder**
-4. Drop the `.css` file in and enable it
+
+1. Open Discord → **Settings** → **BetterDiscord** → **Themes**
+2. Click **Edit** (pencil icon) on any theme, or create a new one
+3. At the top of the file, add:
+   ```css
+   @import url("YOUR_RAW_URL_HERE");
+   ```
+4. Save and enable the theme
 
 ### Vencord
-1. Download the `.css` file for the theme you want
-2. Open Discord → **Settings** → **Vencord** → **Themes**
-3. Click **Local Themes** → **Open Themes Folder**
-4. Drop the `.css` file in and enable it
 
----
+1. Open Discord → **Settings** → **Vencord** → **Themes**
+2. Click **Online Themes**
+3. Paste the raw URL into the text box and press Enter
 
-## Reporting Issues
-
-If a theme looks broken or something isn't rendering correctly:
-
-- Open an [issue](../../issues) and describe the problem
-- Include your Discord mod (BetterDiscord / Vencord) and version
-- A screenshot helps a lot
+> Using the raw URL means you always get the latest version of the theme automatically whenever the author updates it — no need to re-download anything.
 
 ---
 

@@ -78,6 +78,20 @@ Every theme must be a `.css` file with a metadata header block at the top. This 
 
 Missing any of these will cause the doctor check to warn and may affect how your theme appears in the README.
 
+### Raw URL
+
+Users install themes via the raw GitHub URL rather than downloading the file. Once your theme is merged, the raw URL will be:
+
+```
+https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Your%20Name%20Themes/Your%20Theme/your-theme.css
+```
+
+You can get the exact URL for any file in the repo by opening it on GitHub and clicking the **Raw** button, or by running:
+
+```bat
+themecmd.cmd png-url "Your Name Themes\Your Theme\your-theme.css"
+```
+
 ### Preview Images
 
 To include a preview screenshot in the README, add a `.png` image inside your theme's subfolder:
