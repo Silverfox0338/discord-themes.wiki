@@ -51,6 +51,18 @@ Themes are compatible with **BetterDiscord** and **Vencord**. The preferred meth
 
 ---
 
+## Reporting Issues
+
+Run into a broken theme or have an idea? Open an issue — there are templates to guide you:
+
+- **Bug Report** — something looks wrong or isn't rendering correctly
+- **Theme Suggestion** — got a concept you'd love to see built
+- **General / Other** — questions, feedback, anything else
+
+[Open an Issue](../../issues/new/choose)
+
+---
+
 ## Want to Contribute?
 
 See the [Developer & Contributor Guide](Developer-&-Contributor-Guide) for everything you need to know about submitting your own theme.

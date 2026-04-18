@@ -212,7 +212,7 @@ Your CSS header is missing one or more required fields (`@name`, `@author`, `@ve
 Remove `README.md` from your PR entirely. It regenerates automatically after merge — any changes you make to it will be overwritten.
 
 **My PR was blocked for touching another folder**
-Each contributor owns exactly one folder. Changes to files you did not create are not allowed. If you need to suggest a fix to another theme, open an issue and tag the owner.
+Each contributor owns exactly one folder. Changes to files you did not create are not allowed. If you need to suggest a fix to another theme, [open an issue](../../issues/new/choose) and tag the folder owner.
 
 **I'm not a collaborator and my PR is sitting there**
 This is expected — the repo owner has been notified and will review manually. No action needed on your end.
