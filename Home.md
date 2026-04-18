@@ -59,7 +59,7 @@ Run into a broken theme or have an idea? Open an issue — there are templates t
 - **Theme Suggestion** — got a concept you'd love to see built
 - **General / Other** — questions, feedback, anything else
 
-[Open an Issue](../../issues/new/choose)
+[Open an Issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose)
 
 ---
 
