@@ -108,6 +108,28 @@ Your Name Themes/
     └── preview.png
 ```
 
+### Image Hosting Requirements
+
+**All images referenced inside your CSS must be hosted in this GitHub repository.** External image hosts are not allowed.
+
+| Host | Allowed |
+|---|---|
+| `raw.githubusercontent.com/Silverfox0338/discord-themes/…` | Yes |
+| Imgur, Discord CDN, personal servers, or any other external host | **No** |
+
+**How to host an image here:**
+1. Place the image file inside your theme subfolder (e.g. `Your Name Themes/Cool Theme/bg.png`)
+2. Get the raw URL with:
+   ```bat
+   .\themecmd.cmd png-url "Your Name Themes\Cool Theme\bg.png"
+   ```
+3. Use that URL in your CSS:
+   ```css
+   --background-image: url("https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Your%20Name%20Themes/Cool%20Theme/bg.png");
+   ```
+
+PRs containing external image URLs in CSS will be **automatically blocked** and the offending URLs will be reported. If you don't use any background images, you don't need to add any image files at all — that's fine.
+
 ---
 
 ## AUTHOR.md — Your Profile Page
@@ -214,6 +236,21 @@ Checks all theme folders for valid CSS metadata headers, `AUTHOR.md` naming, and
 .\themecmd.cmd doctor "8Bit Themes"
 ```
 Runs the same checks but only for the specified contributor folder. Useful when you only want to validate your own work.
+
+**Scaffold a new theme (interactive):**
+```bat
+.\themecmd.cmd new-theme
+```
+Walks you through creating a new CSS file with the correct metadata header. Prompts for name, author, version, description, and target folder — then generates a complete starter template with color variables, background properties, and font settings already wired up.
+
+**Scaffold a new theme (non-interactive):**
+```bat
+.\themecmd.cmd new-theme -Name "My Theme" -Author "YourName" -Folder "Your Name Themes"
+.\themecmd.cmd new-theme -Name "My Theme" -Author "YourName" -Version "1.0.0" -Description "A cool theme" -Folder "Your Name Themes" -FileName "my-theme.css"
+```
+Any omitted parameters fall back to the interactive prompts. Useful for scripting or when you already know all the values.
+
+> **Note:** The generated template includes `url("https://i.imgur.com/YOUR_IMAGE.jpg")` as a placeholder. You **must** replace this with a raw GitHub URL before submitting — external image URLs will be blocked in PR validation.
 
 **Get raw URL for a file:**
 ```bat
