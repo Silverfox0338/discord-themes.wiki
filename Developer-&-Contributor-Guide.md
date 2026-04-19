@@ -9,6 +9,7 @@ Everything you need to know to submit a theme, understand the project structure,
 - [Requirements](#requirements)
 - [Folder Structure](#folder-structure)
 - [Theme File Format](#theme-file-format)
+- [AUTHOR.md — Your Profile Page](#authormd--your-profile-page)
 - [Submitting a Theme](#submitting-a-theme)
 - [Auto-Merge Rules](#auto-merge-rules)
 - [themecmd Reference](#themecmd-reference)
@@ -25,38 +26,42 @@ Before submitting, make sure you have:
 - Discord with **BetterDiscord** or **Vencord** installed for testing
 - Git installed locally (recommended)
 
-You must be an **approved collaborator** to have your theme auto-merged. If this is your first submission, open an issue introducing yourself and the repo owner will add you.
+You must be an **approved collaborator** to have your theme auto-merged. If this is your first submission, open an [issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) introducing yourself and the repo owner will add you.
 
 ---
 
 ## Folder Structure
 
-Each contributor owns one top-level folder. All your themes live inside it.
+Each contributor owns one top-level folder. All your themes and your optional profile file live inside it.
 
 ```
 discord-themes/
-├── Silver Themes/          ← Silverfox0338's themes
-│   └── My Theme/
-│       └── my-theme.css
-├── 8Bit Themes/            ← 8Bit's themes
-│   └── Dr. Stone/
-│       └── dr.stone.css
-└── Your Name Themes/       ← your folder (one per contributor)
-    └── Your Theme/
-        └── your-theme.css
+├── Silver Themes/              ← contributor folder
+│   ├── AUTHOR.md               ← optional profile file (must be this exact name)
+│   └── My Theme/               ← theme subfolder (one per theme)
+│       ├── my-theme.css        ← theme CSS (required)
+│       ├── preview.png         ← preview image (optional)
+│       └── preview.gif         ← animated preview (optional)
+└── Your Name Themes/
+    ├── AUTHOR.md
+    └── Cool Theme/
+        └── cool-theme.css
 ```
 
-**Rules:**
-- Your folder name should follow the pattern `[Name] Themes`
-- Each theme gets its own subfolder
-- Only the folder owner may add, edit, or delete files inside it
-- You cannot touch another contributor's folder
+**Rules at a glance:**
+
+| File | Where it goes | Notes |
+|---|---|---|
+| `.css` | Inside a theme subfolder | Never directly in your contributor folder root |
+| `AUTHOR.md` | Directly in your contributor folder root | Must be this exact name, one per folder |
+| `.png` `.gif` `.jpg` `.webp` `.svg` | Inside a theme subfolder | Not at your contributor folder root |
+| Any other type | Not allowed | Contact the repo owner if you need an exception |
 
 ---
 
 ## Theme File Format
 
-Every theme must be a `.css` file with a metadata header block at the top. This block is what populates the README automatically — so fill it out properly.
+Every theme must be a `.css` file with a metadata header block at the top. This block drives the README and the doctor check.
 
 ```css
 /**
@@ -72,35 +77,68 @@ Every theme must be a `.css` file with a metadata header block at the top. This 
 | Field | Required | Description |
 |---|---|---|
 | `@name` | Yes | Display name shown in the README and Discord |
-| `@author` | Yes | Your name (should match your folder's author entry) |
-| `@version` | Yes | Semantic version — start at `1.0.0` |
+| `@author` | Yes | Your name — should match your folder's entry in `theme-authors.json` |
+| `@version` | Yes | Semantic version, start at `1.0.0` |
 | `@description` | Yes | One or two sentences describing the theme |
 
-Missing any of these will cause the doctor check to warn and may affect how your theme appears in the README.
+Missing any of these will cause the doctor to warn.
 
 ### Raw URL
 
-Users install themes via the raw GitHub URL rather than downloading the file. Once your theme is merged, the raw URL will be:
+Users install themes via the raw GitHub URL — no downloading required. Once your theme is merged, the URL will be:
 
 ```
 https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Your%20Name%20Themes/Your%20Theme/your-theme.css
 ```
 
-You can get the exact URL for any file in the repo by opening it on GitHub and clicking the **Raw** button, or by running:
+Get the exact URL for any file using:
 
 ```bat
-themecmd.cmd png-url "Your Name Themes\Your Theme\your-theme.css"
+.\themecmd.cmd png-url "Your Name Themes\Your Theme\your-theme.css"
 ```
 
 ### Preview Images
 
-To include a preview screenshot in the README, add a `.png` image inside your theme's subfolder:
+Add a `.png`, `.gif`, or `.jpg` inside your theme's subfolder to include a preview in the README:
 
 ```
 Your Name Themes/
 └── Cool Theme/
     ├── cool-theme.css
-    └── preview.png        ← will be picked up automatically
+    └── preview.png
+```
+
+---
+
+## AUTHOR.md — Your Profile Page
+
+You can include an `AUTHOR.md` file directly in your contributor folder root. This is completely optional but encouraged.
+
+**What to include:**
+- A short bio or introduction
+- Links to your other Discord themes or related work
+- Links to your personal site, portfolio, or social profiles (Discord theme community related)
+- Any shoutouts — just keep the repo in mind and consider linking back to it
+
+**What to keep in mind:**
+- Keep it relevant — this isn't a general social media profile
+- Only promote work that's related to Discord theming or design
+- No spam, no unrelated content
+- The file **must** be named exactly `AUTHOR.md` — any other name will be flagged by the doctor and blocked in PRs
+
+**Example:**
+
+```markdown
+# 8Bit
+
+Discord theme designer. I make anime-inspired themes for BetterDiscord and Vencord.
+
+## My Themes
+- [Dr. Stone](https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/8Bit%20Themes/Dr.%20Stone/dr.stone.css)
+- [Hello World](https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/8Bit%20Themes/Hello%20World/Hello%20World.css)
+
+## Links
+- [GitHub](https://github.com/8-bitStudio)
 ```
 
 ---
@@ -108,79 +146,85 @@ Your Name Themes/
 ## Submitting a Theme
 
 1. **Fork** the repository on GitHub
-2. **Create your folder** under the root if it doesn't exist yet — e.g. `Your Name Themes/`
-3. **Add your theme** inside a subfolder with its `.css` file and optional preview image
-4. **Do not edit** `README.md`, `theme-authors.json`, or any files in `scripts/` or `.github/` — these are managed automatically
-5. **Open a Pull Request** against `main`
+2. **Create your folder** if it doesn't exist — e.g. `Your Name Themes/`
+3. **Create a theme subfolder** — e.g. `Your Name Themes/My Theme/`
+4. **Add your `.css` file** inside the theme subfolder with a valid metadata header
+5. **Optionally add** a preview image and/or an `AUTHOR.md` in your contributor folder root
+6. **Do not edit** `README.md`, `theme-authors.json`, or anything in `scripts/` or `.github/` — these are managed automatically
+7. **Open a Pull Request** against `main`
 
-Once your PR is open, the automated system takes over:
-
-- Your changes are validated against the rules below
-- If everything passes and you are a collaborator, the PR is **auto-merged within seconds**
-- The README updates itself automatically after merge
+Once your PR is open, the automated system validates it. If you are a collaborator and everything passes, it **auto-merges within seconds** and the README updates itself.
 
 ---
 
 ## Auto-Merge Rules
 
-The repo uses an automated validation system on every pull request. Here is exactly what is and isn't allowed.
+The repo validates every pull request automatically.
 
-### What passes automatically
+### What passes
 
 | Scenario | Result |
 |---|---|
 | Collaborator adds/edits/deletes files in their own folder | Auto-merged |
-| Collaborator adds files to a new, unregistered folder | Auto-merged, folder registered automatically |
+| Collaborator adds files to a new unregistered folder | Auto-merged, folder registered automatically |
 
 ### What gets blocked
 
 | Scenario | Reason |
 |---|---|
-| Any change to `README.md` | Auto-generated — edits are overwritten on merge |
-| Any change to `theme-authors.json` | Managed by the repo owner only |
-| Any change to `scripts/`, `.github/`, `themecmd.cmd`, `THEMECMD.md` | Protected tooling files |
-| Editing or deleting files in another contributor's folder | Ownership violation |
-| Modifying/deleting files in an unregistered folder | Can't verify ownership |
-| Not a collaborator | Requires manual review by the repo owner |
+| `README.md` modified | Auto-generated — edits are overwritten on merge |
+| `theme-authors.json`, `scripts/`, `.github/` modified | Protected files, owner-only |
+| Editing another contributor's folder | Ownership violation |
+| `.css` file directly in contributor folder root | Must be inside a theme subfolder |
+| `.md` file inside a theme subfolder | Must be at contributor folder root only |
+| `.md` file not named `AUTHOR.md` | Must use the exact filename `AUTHOR.md` |
+| Images or other files at contributor folder root | Must be inside a theme subfolder |
+| Unsupported file type (anything not `.css`, `.md`, `.png`, `.gif`, `.jpg`, `.jpeg`, `.webp`, `.svg`) | Not allowed |
+| Not a collaborator | Flagged for manual review |
 
-When a PR is blocked, a comment is posted explaining exactly what went wrong and how to fix it.
-
-### Not a collaborator?
-
-If you aren't an approved collaborator yet, your PR will be flagged for manual review — it won't be auto-merged or auto-rejected. The repo owner is notified and will review it. Once approved, future PRs from you will auto-merge.
+When a PR is blocked, a comment explains exactly what went wrong and how to fix it.
 
 ---
 
 ## themecmd Reference
 
-`themecmd.cmd` is a Windows command-line tool that wraps the README generation script. Run it from the repo root.
+`themecmd.cmd` is a Windows command-line tool for README generation and health checks. Run it from the repo root.
+
+> **Note:** From PowerShell, prefix commands with `.\` — e.g. `.\themecmd.cmd`. From Command Prompt, the prefix is not needed.
 
 ### Commands
 
+**Generate README (default):**
 ```bat
-themecmd.cmd
+.\themecmd.cmd
+.\themecmd.cmd -NoAuthorPrompt
+.\themecmd.cmd generatereadme -NoAuthorPrompt
+.\themecmd.cmd generatereadme -OutputPath "README.md" -MetadataPath "theme-authors.json"
 ```
-Generates `README.md` from all theme metadata. Prompts for author info if any is missing.
 
+**Run doctor (full repo):**
 ```bat
-themecmd.cmd -NoAuthorPrompt
+.\themecmd.cmd doctor
 ```
-Generates README without prompting — uses existing metadata only.
+Checks all theme folders for valid CSS metadata headers, `AUTHOR.md` naming, and `theme-authors.json` consistency. Reports `PASS`, `WARN`, or `FAIL`.
 
+**Run doctor (scoped to one folder):**
 ```bat
-themecmd.cmd doctor
+.\themecmd.cmd doctor "Silver Themes"
+.\themecmd.cmd doctor "8Bit Themes"
 ```
-Runs a health check across all theme folders. Reports `PASS`, `WARN`, or `FAIL` for each theme.
+Runs the same checks but only for the specified contributor folder. Useful when you only want to validate your own work.
 
+**Get raw URL for a file:**
 ```bat
-themecmd.cmd png-url "Silver Themes\Legoshi\legoshi.png"
+.\themecmd.cmd png-url "Silver Themes\Legoshi\legoshi.png"
 ```
-Returns the `raw.githubusercontent.com` URL for an image in the repo. Useful for linking previews.
+Returns the `raw.githubusercontent.com` URL. Works for any file in the repo, not just images — use it to get the install URL for your CSS file too.
 
+**Help:**
 ```bat
-themecmd.cmd help
+.\themecmd.cmd help
 ```
-Prints all available commands and options.
 
 ### Exit codes
 
@@ -189,30 +233,33 @@ Prints all available commands and options.
 | `0` | Success |
 | `1` | Failure or invalid command |
 
-### Notes
-
-- Requires PowerShell (`pwsh` preferred, falls back to `powershell`)
-- Always run from the repo root, not from inside a subfolder
-- The generated `README.md` should not be committed manually — the CI handles it on merge
-
 ---
 
 ## Common Issues
 
 **`Error: Path must be inside the repo root`**
-You passed an absolute or escaped path to `png-url`. Use a repo-relative path:
+Use a path relative to the repo root, not an absolute path:
 ```bat
-themecmd.cmd png-url "Silver Themes\Legoshi\legoshi.png"
+.\themecmd.cmd png-url "Silver Themes\Legoshi\legoshi.png"
 ```
 
 **Doctor reports `WARN` on my theme**
-Your CSS header is missing one or more required fields (`@name`, `@author`, `@version`, `@description`). Add them and re-run.
+Your CSS header is missing one or more required fields (`@name`, `@author`, `@version`, `@description`). Add them and re-run. Also check if your `AUTHOR.md` is empty or misnamed.
+
+**Doctor reports `WARN` about AUTHOR.md**
+Either your markdown file isn't named exactly `AUTHOR.md` (rename it) or it exists but is empty (add some content).
+
+**My PR was blocked for a file structure issue**
+See the [Auto-Merge Rules](#auto-merge-rules) table above. The most common causes:
+- CSS placed directly in your contributor folder instead of a theme subfolder
+- A `.md` file named something other than `AUTHOR.md`
+- An image placed at your contributor folder root instead of inside a theme subfolder
 
 **My PR was blocked for editing README.md**
-Remove `README.md` from your PR entirely. It regenerates automatically after merge — any changes you make to it will be overwritten.
+Remove `README.md` from your PR entirely — it regenerates automatically on merge.
 
 **My PR was blocked for touching another folder**
-Each contributor owns exactly one folder. Changes to files you did not create are not allowed. If you need to suggest a fix to another theme, [open an issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) and tag the folder owner.
+Each contributor owns exactly one folder. If you want to suggest a change to another theme, [open an issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) and tag the folder owner.
 
 **I'm not a collaborator and my PR is sitting there**
-This is expected — the repo owner has been notified and will review manually. No action needed on your end.
+Expected — the repo owner has been notified and will review manually. No action needed on your end.
