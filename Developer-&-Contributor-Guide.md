@@ -13,6 +13,7 @@ Everything you need to submit a theme, understand the project structure, and wor
 - [Theme File Format](#theme-file-format)
 - [AUTHOR.md — Your Profile Page](#authormd--your-profile-page)
 - [Image Hosting](#image-hosting)
+- [CSS Imports](#css-imports)
 - [Auto-Merge Rules](#auto-merge-rules)
 - [themecmd Reference](#themecmd-reference)
 - [Common Issues](#common-issues)
@@ -83,6 +84,8 @@ Each contributor owns exactly one top-level folder. All your themes and your opt
 discord-themes/
 ├── Silver Themes/              ← contributor folder (Your Name Themes)
 │   ├── AUTHOR.md               ← optional profile file (must be this exact name)
+│   ├── assists/                ← optional shared CSS (importable by your own themes only)
+│   │   └── clear-bg.css        ← no metadata header required
 │   └── My Theme/               ← theme subfolder (one per theme)
 │       ├── my-theme.css        ← theme CSS (required)
 │       ├── preview.png         ← preview image (optional)
@@ -98,8 +101,9 @@ discord-themes/
 | File | Where it goes | Notes |
 |---|---|---|
 | `.css` | Inside a theme subfolder | Never directly in your contributor folder root |
+| `.css` in `assists/` | `Your Name Themes/assists/` | No metadata header required; only importable by your own themes |
 | `AUTHOR.md` | Directly in your contributor folder root | Must be this exact name, one per folder |
-| `.png` `.gif` `.jpg` `.webp` `.svg` | Inside a theme subfolder | Not at your contributor folder root |
+| `.png` `.gif` `.jpg` `.webp` `.svg` | Inside a theme subfolder or `assists/` | Not at your contributor folder root |
 | Any other type | Not allowed | Contact the repo owner if you need an exception |
 
 **Do not edit** `README.md`, `theme-authors.json`, `scripts/`, or `.github/` — these are managed automatically and your changes will be overwritten or blocked.
@@ -228,6 +232,50 @@ PRs containing external image URLs in CSS are **automatically blocked** and the 
 
 ---
 
+## CSS Imports
+
+You can use `@import` in your theme CSS, but only from approved sources. Everything else is automatically blocked in PR validation.
+
+### Allowed import sources
+
+| Source | Example |
+|---|---|
+| Google Fonts | `@import url("https://fonts.googleapis.com/css2?family=Roboto")` |
+| ClearVision | `@import url("https://clearvision.github.io/ClearVision-v7/main.css")` |
+| Your own contributor folder | `@import url("https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Your%20Name%20Themes/assists/file.css")` |
+
+Everything else — other contributors' CSS, third-party CDNs, external URLs — is blocked.
+
+### Cross-contributor imports are blocked
+
+You cannot import from another contributor's folder. If `8Bit Themes` tries to import a URL pointing into `Korone Themes/`, it is blocked — even if the URL is technically valid.
+
+### The `assists/` subfolder
+
+If a theme depends on shared utility CSS — like a reusable transparent-background base — place it in an `assists/` subfolder inside your contributor folder:
+
+```
+Your Name Themes/
+├── assists/
+│   └── clear-bg.css        ← no metadata header required
+└── My Theme/
+    └── my-theme.css
+```
+
+Then import it in your theme CSS:
+
+```css
+@import url("https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Your%20Name%20Themes/assists/clear-bg.css");
+```
+
+**Rules for `assists/`:**
+- Allowed file types are the same as everywhere else: `.css`, `.png`, `.gif`, `.jpg`, `.jpeg`, `.webp`, `.svg`
+- CSS files in `assists/` do **not** require a metadata header (`@name`, `@author`, `@version`, `@description`) — they are utility files, not themes
+- They are never listed in the README
+- Only your own themes may import from your `assists/` folder — cross-contributor imports are blocked regardless of target folder
+
+---
+
 ## Auto-Merge Rules
 
 Every pull request is validated automatically.
@@ -255,6 +303,8 @@ Every pull request is validated automatically.
 | Folder name doesn't end with ` Themes` | Naming convention required |
 | Unsupported file type | Only `.css`, `.md`, `.png`, `.gif`, `.jpg`, `.jpeg`, `.webp`, `.svg` are allowed |
 | External image URL in CSS | Must be hosted in this repo |
+| `@import` from another contributor's folder | Ownership violation — imports are restricted to your own folder |
+| `@import` from an unlisted external source | Only Google Fonts, ClearVision, and your own `assists/` folder are permitted |
 | Not a registered contributor | Pending owner review |
 
 When a PR is blocked, a comment explains exactly what went wrong and how to fix it.
@@ -353,6 +403,9 @@ Each contributor owns exactly one folder. If you want to suggest a change to ano
 
 **My PR was blocked for an external image URL**
 Replace the external URL with a raw GitHub URL pointing to an image inside this repo. See [Image Hosting](#image-hosting).
+
+**My PR was blocked for a blocked @import URL**
+Your CSS uses an `@import` pointing to a disallowed source. Only Google Fonts, ClearVision, and raw GitHub URLs within your own contributor folder are permitted. Move shared utility CSS into your `assists/` subfolder and import from there — see [CSS Imports](#css-imports).
 
 **I'm not a registered contributor and my PR is sitting there**
 Expected — the repo owner will review it. No action needed on your end.
