@@ -6,6 +6,7 @@ Everything you need to know to submit a theme, understand the project structure,
 
 ## Table of Contents
 
+- [Quick Start](#quick-start)
 - [Requirements](#requirements)
 - [Content Policy](#content-policy)
 - [Folder Structure](#folder-structure)
@@ -15,6 +16,117 @@ Everything you need to know to submit a theme, understand the project structure,
 - [Auto-Merge Rules](#auto-merge-rules)
 - [themecmd Reference](#themecmd-reference)
 - [Common Issues](#common-issues)
+
+---
+
+## Quick Start
+
+Everything you need to go from zero to a submitted theme in one place.
+
+### 1. Fork and clone
+
+Fork the repo on GitHub, then clone your fork locally:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/discord-themes.git
+cd discord-themes
+```
+
+### 2. Create your contributor folder
+
+Your folder **must** be named `Your Name Themes` (plural, with a space before Themes):
+
+```
+discord-themes/
+└── Korone Themes/       ← create this
+```
+
+### 3. Create a theme subfolder and CSS file
+
+CSS files must live inside a named subfolder — never directly in your contributor folder:
+
+```
+Korone Themes/
+└── Anime Adaptive/
+    └── anime-adaptive.css
+```
+
+Use `themecmd new-theme` to scaffold everything automatically:
+
+```bat
+.\themecmd.cmd new-theme
+```
+
+Or create the file manually with this header at the top:
+
+```css
+/**
+ * @name Anime Adaptive
+ * @author Korone
+ * @version 1.0.0
+ * @description A clean anime-inspired adaptive theme for Discord.
+ */
+
+/* your CSS here */
+```
+
+All four fields (`@name`, `@author`, `@version`, `@description`) are required.
+
+### 4. Host your images on this repo
+
+If your theme uses background images or icons, **upload them to your theme subfolder** and reference them via the raw GitHub URL. External hosts like Imgur are blocked.
+
+```
+Korone Themes/
+└── Anime Adaptive/
+    ├── anime-adaptive.css
+    └── bg.png                ← image lives here
+```
+
+Get the raw URL with:
+
+```bat
+.\themecmd.cmd png-url "Korone Themes\Anime Adaptive\bg.png"
+```
+
+Then use it in your CSS:
+
+```css
+--background-image: url("https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Korone%20Themes/Anime%20Adaptive/bg.png");
+```
+
+### 5. Optionally add your profile (AUTHOR.md)
+
+Create a file named exactly `AUTHOR.md` directly in your contributor folder root (not inside a theme subfolder):
+
+```
+Korone Themes/
+├── AUTHOR.md              ← goes here, not inside a theme folder
+└── Anime Adaptive/
+    └── anime-adaptive.css
+```
+
+Use this template as a starting point:
+
+```markdown
+# Korone
+
+Discord theme designer. I make anime-inspired themes for BetterDiscord and Vencord.
+
+## My Themes
+- [Anime Adaptive](https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Korone%20Themes/Anime%20Adaptive/anime-adaptive.css)
+
+## Links
+- [GitHub](https://github.com/FxckingAngel)
+```
+
+**Keep it relevant** — link to your Discord themes and design work. No unrelated promotions or spam.
+
+### 6. Open a Pull Request
+
+Push to your fork and open a PR against `main`. The bot will validate your PR automatically. If anything is wrong it will post a comment explaining exactly what to fix. If everything passes and you're a registered contributor, it auto-merges.
+
+First-time submissions need manual approval from the repo owner — [open an issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) to introduce yourself.
 
 ---
 
