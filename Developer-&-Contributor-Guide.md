@@ -28,7 +28,7 @@ Follow these steps in order. Each one links to the relevant detail section if yo
 3. **Create a theme subfolder and CSS file** — CSS goes inside a named subfolder, never directly in your contributor folder. Use `.\themecmd.cmd new-theme` to scaffold it, or create it manually with the required [metadata header](#theme-file-format).
 4. **Host your images here** — if your theme uses background images, they must be uploaded to this repo. External hosts are blocked. See [Image Hosting](#image-hosting).
 5. **Optionally add AUTHOR.md** — a short profile in your contributor folder root. See [AUTHOR.md — Your Profile Page](#authormd--your-profile-page).
-6. **Open a Pull Request against `main`** — the bot validates automatically. If anything fails it posts a comment explaining the fix. First-time submissions need manual approval from the repo owner — [open an issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) to introduce yourself.
+6. **Open a Pull Request against `main`** — the bot validates automatically. If anything fails it posts a comment explaining the fix. Fill out the PR template to introduce yourself. The repo owner will see it and review it — no issue needed.
 
 ---
 
@@ -39,7 +39,11 @@ Follow these steps in order. Each one links to the relevant detail section if yo
 - Discord with **BetterDiscord** or **Vencord** installed for testing
 - Git installed locally (recommended)
 
-You must be an **approved contributor** to have your theme auto-merged. If this is your first submission, open an [issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) introducing yourself and the repo owner will add you. After that, your future PRs auto-merge once validation passes.
+Your first PR will be reviewed by the repo owner — just open it and fill out the PR template. Once you're registered, future PRs auto-merge as long as validation passes.
+
+### PR template
+
+Every PR includes a template with a checklist and an optional introduction section for first-time contributors. Fill out the intro section so the repo owner knows who you are and what you're submitting — it only takes a minute and makes the review faster.
 
 ---
 
@@ -251,7 +255,7 @@ Every pull request is validated automatically.
 | Folder name doesn't end with ` Themes` | Naming convention required |
 | Unsupported file type | Only `.css`, `.md`, `.png`, `.gif`, `.jpg`, `.jpeg`, `.webp`, `.svg` are allowed |
 | External image URL in CSS | Must be hosted in this repo |
-| Not a registered contributor | Flagged for manual review |
+| Not a registered contributor | Pending owner review |
 
 When a PR is blocked, a comment explains exactly what went wrong and how to fix it.
 
@@ -351,4 +355,4 @@ Each contributor owns exactly one folder. If you want to suggest a change to ano
 Replace the external URL with a raw GitHub URL pointing to an image inside this repo. See [Image Hosting](#image-hosting).
 
 **I'm not a registered contributor and my PR is sitting there**
-Expected — the repo owner has been notified and will review manually. No action needed on your end.
+Expected — the repo owner will review it. No action needed on your end.
