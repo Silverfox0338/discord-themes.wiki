@@ -81,6 +81,8 @@ The repo owner reserves the right to remove any content and revoke contributor a
 
 Each contributor owns exactly one top-level folder. All your themes and your optional profile file live inside it.
 
+The one-folder-per-contributor rule makes ownership unambiguous — every file in the repo has a clear owner and the automation knows exactly who is allowed to touch what. The `X Themes` naming convention keeps the repo browsable and is how the README generator identifies contributor folders. CSS lives inside a named theme subfolder rather than at your folder root so you can have multiple themes without files colliding and so each theme has its own isolated space for assets.
+
 ```
 discord-themes/
 ├── Silver Themes/              ← contributor folder (Your Name Themes)
@@ -168,9 +170,9 @@ The first `#` heading in your `AUTHOR.md` is automatically used as your display 
 ```
 
 **Rules for the H1 heading:**
-- It is **required** — AUTHOR.md without an H1 heading will be blocked in PR validation
-- It must be **24 characters or fewer** — longer names are blocked
-- It must be **unique across the entire repo** — the comparison is case-insensitive, so if `8Bit` is already registered, `8BIT`, `8bit`, and `8BiT` are all blocked too
+- It is **required** — the tooling pulls it as your display name in `theme-authors.json` and the README; without it there is nothing to register you under
+- It must be **24 characters or fewer** — keeps the README table readable and display names consistently short
+- It must be **unique across the entire repo** — the comparison is case-insensitive to prevent identity spoofing; if `8Bit` is registered, `8BIT` and `8bit` are also taken
 - It should be your author name or handle, not a sentence or description
 
 If your AUTHOR.md has no H1 heading, your heading is too long, or the name is already taken, your PR will be blocked with an explanation.
@@ -281,6 +283,8 @@ Then import it in your theme CSS:
 
 Every pull request is validated automatically.
 
+Every rule in the blocked table below protects one of three things: **repo integrity** (the README, registry, and config stay consistent and aren't corrupted by manual edits), **contributor ownership** (no one can touch, overwrite, or delete someone else's work), or **theme reliability** (themes install and render correctly for every user, everywhere).
+
 ### What passes
 
 | Scenario | Result |
@@ -293,20 +297,20 @@ Every pull request is validated automatically.
 
 | Scenario | Reason |
 |---|---|
-| `README.md` modified | Auto-generated — edits are overwritten on merge |
-| `theme-authors.json`, `scripts/`, `.github/` modified | Protected files, owner-only |
-| Editing another contributor's folder | Ownership violation |
-| One GitHub user opening a PR for two different top-level folders | Each contributor may only own one folder |
-| `.css` file directly in contributor folder root | Must be inside a theme subfolder |
-| `.md` file inside a theme subfolder | Must be at contributor folder root only |
-| `.md` file not named `AUTHOR.md` | Must use the exact filename `AUTHOR.md` |
-| Images or other files at contributor folder root | Must be inside a theme subfolder |
-| Folder name doesn't end with ` Themes` | Naming convention required |
-| Unsupported file type | Only `.css`, `.md`, `.png`, `.gif`, `.jpg`, `.jpeg`, `.webp`, `.svg` are allowed |
-| External image URL in CSS | Must be hosted in this repo |
-| `@import` from another contributor's folder | Ownership violation — imports are restricted to your own folder |
-| `@import` from an unlisted external source | Only Google Fonts, ClearVision, and your own `assists/` folder are permitted |
-| Not a registered contributor | Pending owner review |
+| `README.md` modified | Auto-generated on every merge — manual edits are immediately overwritten |
+| `theme-authors.json`, `scripts/`, `.github/` modified | Managed by the automation pipeline — manual edits cause conflicts or get overwritten on the next run |
+| Editing another contributor's folder | Each contributor is responsible for their own work only — no one can modify, overwrite, or delete another person's themes |
+| One GitHub user opening a PR for two different top-level folders | One folder per GitHub account keeps ownership traceable and prevents namespace sprawl |
+| `.css` file directly in contributor folder root | Each theme needs its own subfolder so multiple themes can coexist and each has isolated space for its assets |
+| `.md` file inside a theme subfolder | Markdown belongs at your contributor root — the only expected file there is your profile page |
+| `.md` file not named `AUTHOR.md` | Strict naming so tooling can reliably find your profile file without guessing |
+| Images or other files at contributor folder root | Files at the root level have no clear theme to belong to — everything needs to live inside a theme or assists subfolder |
+| Folder name doesn't end with ` Themes` | How the README generator identifies contributor folders — without this convention it cannot tell your folder from a random directory |
+| Unsupported file type | Prevents executables, scripts, or unexpected content from being committed under the cover of a theme PR |
+| External image URL in CSS | External hosts go down, get blocked in parts of Europe, and can change URLs — repo-hosted images are permanent and work everywhere |
+| `@import` from another contributor's folder | Your theme would silently break if that contributor renames, moves, or deletes the file you're importing |
+| `@import` from an unlisted external source | Unvetted external CSS can change at any time and is a potential injection vector |
+| Not a registered contributor | First PR always requires a manual review — see [What to Expect as a New Contributor](#what-to-expect-as-a-new-contributor) |
 
 When a PR is blocked, a comment explains exactly what went wrong and how to fix it.
 
