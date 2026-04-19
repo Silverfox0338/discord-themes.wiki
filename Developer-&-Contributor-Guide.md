@@ -15,6 +15,7 @@ Everything you need to submit a theme, understand the project structure, and wor
 - [Image Hosting](#image-hosting)
 - [CSS Imports](#css-imports)
 - [Auto-Merge Rules](#auto-merge-rules)
+- [What to Expect as a New Contributor](#what-to-expect-as-a-new-contributor)
 - [themecmd Reference](#themecmd-reference)
 - [Common Issues](#common-issues)
 
@@ -308,6 +309,44 @@ Every pull request is validated automatically.
 | Not a registered contributor | Pending owner review |
 
 When a PR is blocked, a comment explains exactly what went wrong and how to fix it.
+
+---
+
+## What to Expect as a New Contributor
+
+Here is exactly what happens after you open your first PR, so you know what to expect at each stage.
+
+### Your first PR
+
+After you open a PR, the bot validates it automatically within a few seconds. Two things can happen:
+
+**If validation fails:**
+Your PR is blocked and a comment is posted explaining every issue and how to fix it. Push a new commit to your branch — the check re-runs automatically. You do not need to close and reopen the PR.
+
+**If validation passes:**
+You will see a comment:
+
+> **All checks passed — pending review**
+> The repo owner will review it shortly. Once you're registered and trusted, future PRs will auto-merge.
+
+This is expected. Your first PR always requires a manual review. The repo owner has been notified. Just wait — no action needed on your end.
+
+Once your PR is merged, you are registered as a contributor.
+
+### Your second PR
+
+After your first PR is merged you are registered, but not yet marked as trusted. Your second PR goes through the same validation, and if it passes you will see:
+
+> **All checks passed — pending trust approval**
+> The repo owner will review and mark you as trusted — after that, future PRs will auto-merge.
+
+Again, just wait. The repo owner reviews and merges it, then marks you as trusted. This is the last time you will ever need to wait for a manual review.
+
+### All future PRs
+
+Once you are trusted, every PR that passes validation is merged automatically — usually within seconds of opening it. You will never need to wait for a manual review again.
+
+If a PR is blocked, the comment tells you what to fix. Push the fix and it re-runs.
 
 ---
 
