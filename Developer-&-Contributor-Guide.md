@@ -12,7 +12,6 @@ Everything you need to know to submit a theme, understand the project structure,
 - [Folder Structure](#folder-structure)
 - [Theme File Format](#theme-file-format)
 - [AUTHOR.md — Your Profile Page](#authormd--your-profile-page)
-- [Submitting a Theme](#submitting-a-theme)
 - [Auto-Merge Rules](#auto-merge-rules)
 - [themecmd Reference](#themecmd-reference)
 - [Common Issues](#common-issues)
@@ -21,125 +20,25 @@ Everything you need to know to submit a theme, understand the project structure,
 
 ## Quick Start
 
-Everything you need to go from zero to a submitted theme in one place.
+New here? This is all you need to do.
 
-### 1. Fork and clone
+1. **Fork** the repo and clone it locally
+2. **Create your contributor folder** — must be named `Your Name Themes` — see [Folder Structure](#folder-structure)
+3. **Scaffold your theme** with `.\themecmd.cmd new-theme` or create the CSS file manually — see [Theme File Format](#theme-file-format)
+4. **Host any images** in your theme subfolder and use the raw GitHub URL — see [Image Hosting](#image-hosting)
+5. **Optionally add** an `AUTHOR.md` to your contributor folder root — see [AUTHOR.md](#authormd--your-profile-page)
+6. **Open a Pull Request** against `main` — the bot validates it automatically and posts a comment if anything needs fixing
 
-Fork the repo on GitHub, then clone your fork locally:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/discord-themes.git
-cd discord-themes
-```
-
-### 2. Create your contributor folder
-
-Your folder **must** be named `Your Name Themes` (plural, with a space before Themes):
-
-```
-discord-themes/
-└── Korone Themes/       ← create this
-```
-
-### 3. Create a theme subfolder and CSS file
-
-CSS files must live inside a named subfolder — never directly in your contributor folder:
-
-```
-Korone Themes/
-└── Anime Adaptive/
-    └── anime-adaptive.css
-```
-
-Use `themecmd new-theme` to scaffold everything automatically:
-
-```bat
-.\themecmd.cmd new-theme
-```
-
-Or create the file manually with this header at the top:
-
-```css
-/**
- * @name Anime Adaptive
- * @author Korone
- * @version 1.0.0
- * @description A clean anime-inspired adaptive theme for Discord.
- */
-
-/* your CSS here */
-```
-
-All four fields (`@name`, `@author`, `@version`, `@description`) are required.
-
-### 4. Host your images on this repo
-
-If your theme uses background images or icons, **upload them to your theme subfolder** and reference them via the raw GitHub URL. External hosts like Imgur are blocked.
-
-```
-Korone Themes/
-└── Anime Adaptive/
-    ├── anime-adaptive.css
-    └── bg.png                ← image lives here
-```
-
-Get the raw URL with:
-
-```bat
-.\themecmd.cmd png-url "Korone Themes\Anime Adaptive\bg.png"
-```
-
-Then use it in your CSS:
-
-```css
---background-image: url("https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Korone%20Themes/Anime%20Adaptive/bg.png");
-```
-
-### 5. Optionally add your profile (AUTHOR.md)
-
-Create a file named exactly `AUTHOR.md` directly in your contributor folder root (not inside a theme subfolder):
-
-```
-Korone Themes/
-├── AUTHOR.md              ← goes here, not inside a theme folder
-└── Anime Adaptive/
-    └── anime-adaptive.css
-```
-
-Use this template as a starting point:
-
-```markdown
-# Korone
-
-Discord theme designer. I make anime-inspired themes for BetterDiscord and Vencord.
-
-## My Themes
-- [Anime Adaptive](https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Korone%20Themes/Anime%20Adaptive/anime-adaptive.css)
-
-## Links
-- [GitHub](https://github.com/FxckingAngel)
-```
-
-**Keep it relevant** — link to your Discord themes and design work. No unrelated promotions or spam.
-
-### 6. Open a Pull Request
-
-Push to your fork and open a PR against `main`. The bot will validate your PR automatically. If anything is wrong it will post a comment explaining exactly what to fix. If everything passes and you're a registered contributor, it auto-merges.
-
-First-time submissions need manual approval from the repo owner — [open an issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) to introduce yourself.
+> First time submitting? Your PR won't auto-merge — the repo owner will review it manually. Once approved, all future PRs from you auto-merge. You can [open an issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) to introduce yourself if you'd like, but it's not required — just submit your PR and it'll get reviewed.
 
 ---
 
 ## Requirements
 
-Before submitting, make sure you have:
-
 - A GitHub account
 - Basic knowledge of CSS
 - Discord with **BetterDiscord** or **Vencord** installed for testing
 - Git installed locally (recommended)
-
-You must be an **approved collaborator** to have your theme auto-merged. If this is your first submission, open an [issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) introducing yourself and the repo owner will add you.
 
 ---
 
@@ -149,7 +48,7 @@ All themes submitted to this repo must follow these rules. Violating them can re
 
 ### NSFW content
 
-Themes containing NSFW content (nudity, sexually explicit imagery, graphic violence, or other mature content) **must be clearly labeled** in the theme's `@name` and `@description` fields. Example:
+Themes containing NSFW content (nudity, sexually explicit imagery, graphic violence, or other mature content) **must be clearly labeled** in the theme's `@name` and `@description` fields:
 
 ```css
 /**
@@ -224,9 +123,9 @@ Every theme must be a `.css` file with a metadata header block at the top. This 
 
 Missing any of these will cause the doctor to warn.
 
-### Raw URL
+### Install URL
 
-Users install themes via the raw GitHub URL — no downloading required. Once your theme is merged, the URL will be:
+Users install themes via the raw GitHub URL — no downloading required. Once your theme is merged the URL will be:
 
 ```
 https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Your%20Name%20Themes/Your%20Theme/your-theme.css
@@ -249,35 +148,35 @@ Your Name Themes/
     └── preview.png
 ```
 
-### Image Hosting Requirements
+### Image Hosting
 
-**All images referenced inside your CSS must be hosted in this GitHub repository.** External image hosts are not allowed.
+**All images referenced inside your CSS must be hosted in this repository.** External hosts are not allowed.
 
 | Host | Allowed |
 |---|---|
 | `raw.githubusercontent.com/Silverfox0338/discord-themes/…` | Yes |
 | Imgur, Discord CDN, personal servers, or any other external host | **No** |
 
-This exists for two reasons: external hosts like Imgur are blocked in parts of the EU (Germany and others), which means your theme's background would just be broken for those users. GitHub raw URLs work everywhere. It also protects against external hosts going down or purging images after your theme is merged.
+External hosts like Imgur are blocked in parts of the EU, which means your theme's background would be broken for those users. GitHub raw URLs work everywhere and won't disappear.
 
 **How to host an image here:**
-1. Place the image file inside your theme subfolder (e.g. `Your Name Themes/Cool Theme/bg.png`)
-2. Get the raw URL with:
+1. Place the image inside your theme subfolder — e.g. `Your Name Themes/Cool Theme/bg.png`
+2. Get the raw URL:
    ```bat
    .\themecmd.cmd png-url "Your Name Themes\Cool Theme\bg.png"
    ```
-3. Use that URL in your CSS:
+3. Use it in your CSS:
    ```css
    --background-image: url("https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Your%20Name%20Themes/Cool%20Theme/bg.png");
    ```
 
-PRs containing external image URLs in CSS will be **automatically blocked** and the offending URLs will be reported. If you don't use any background images, you don't need to add any image files at all — that's fine.
+PRs containing external image URLs will be **automatically blocked**. If you don't use background images you don't need to add any image files at all.
 
 ---
 
 ## AUTHOR.md — Your Profile Page
 
-You can include an `AUTHOR.md` file directly in your contributor folder root. This is completely optional but encouraged.
+You can include an `AUTHOR.md` file directly in your contributor folder root. Optional but encouraged.
 
 **What to include:**
 - A short bio or introduction
@@ -285,11 +184,11 @@ You can include an `AUTHOR.md` file directly in your contributor folder root. Th
 - Links to your personal site, portfolio, or social profiles (Discord theme community related)
 - Any shoutouts — just keep the repo in mind and consider linking back to it
 
-**What to keep in mind:**
+**Rules:**
 - Keep it relevant — this isn't a general social media profile
-- Only promote work that's related to Discord theming or design
+- Only promote work related to Discord theming or design
 - No spam, no unrelated content
-- The file **must** be named exactly `AUTHOR.md` — any other name will be flagged by the doctor and blocked in PRs
+- Must be named exactly `AUTHOR.md` — any other name will be flagged by the doctor and blocked in PRs
 
 **Example:**
 
@@ -308,23 +207,9 @@ Discord theme designer. I make anime-inspired themes for BetterDiscord and Venco
 
 ---
 
-## Submitting a Theme
-
-1. **Fork** the repository on GitHub
-2. **Create your folder** if it doesn't exist — e.g. `Your Name Themes/`
-3. **Create a theme subfolder** — e.g. `Your Name Themes/My Theme/`
-4. **Add your `.css` file** inside the theme subfolder with a valid metadata header
-5. **Optionally add** a preview image and/or an `AUTHOR.md` in your contributor folder root
-6. **Do not edit** `README.md`, `theme-authors.json`, or anything in `scripts/` or `.github/` — these are managed automatically
-7. **Open a Pull Request** against `main`
-
-Once your PR is open, the automated system validates it. If you are a collaborator and everything passes, it **auto-merges within seconds** and the README updates itself.
-
----
-
 ## Auto-Merge Rules
 
-The repo validates every pull request automatically.
+Every pull request is validated automatically.
 
 ### What passes
 
@@ -378,7 +263,7 @@ Checks all theme folders for valid CSS metadata headers, `AUTHOR.md` naming, and
 .\themecmd.cmd doctor "Silver Themes"
 .\themecmd.cmd doctor "8Bit Themes"
 ```
-Runs the same checks but only for the specified contributor folder. Useful when you only want to validate your own work.
+Runs the same checks but only for the specified contributor folder. Useful when you only want to validate your own work before submitting.
 
 **Scaffold a new theme (interactive):**
 ```bat
@@ -391,7 +276,7 @@ Walks you through creating a new CSS file with the correct metadata header. Prom
 .\themecmd.cmd new-theme -Name "My Theme" -Author "YourName" -Folder "Your Name Themes"
 .\themecmd.cmd new-theme -Name "My Theme" -Author "YourName" -Version "1.0.0" -Description "A cool theme" -Folder "Your Name Themes" -FileName "my-theme.css"
 ```
-Any omitted parameters fall back to the interactive prompts. Useful for scripting or when you already know all the values.
+Any omitted parameters fall back to interactive prompts. Useful for scripting or when you already know all the values.
 
 > **Note:** The generated template includes `url("https://i.imgur.com/YOUR_IMAGE.jpg")` as a placeholder. You **must** replace this with a raw GitHub URL before submitting — external image URLs will be blocked in PR validation.
 
