@@ -7,6 +7,7 @@ Everything you need to know to submit a theme, understand the project structure,
 ## Table of Contents
 
 - [Requirements](#requirements)
+- [Content Policy](#content-policy)
 - [Folder Structure](#folder-structure)
 - [Theme File Format](#theme-file-format)
 - [AUTHOR.md — Your Profile Page](#authormd--your-profile-page)
@@ -27,6 +28,34 @@ Before submitting, make sure you have:
 - Git installed locally (recommended)
 
 You must be an **approved collaborator** to have your theme auto-merged. If this is your first submission, open an [issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) introducing yourself and the repo owner will add you.
+
+---
+
+## Content Policy
+
+All themes submitted to this repo must follow these rules. Violating them can result in your theme being removed and your contributor access being revoked.
+
+### NSFW content
+
+Themes containing NSFW content (nudity, sexually explicit imagery, graphic violence, or other mature content) **must be clearly labeled** in the theme's `@name` and `@description` fields. Example:
+
+```css
+/**
+ * @name My Theme [NSFW]
+ * @description A dark theme with mature artwork. Contains NSFW imagery.
+ */
+```
+
+**Unlabeled NSFW content is grounds for immediate removal and termination from the repo.** If you are unsure whether your content qualifies as NSFW, label it anyway — it is always better to over-label than to be removed.
+
+### General rules
+
+- No malicious CSS (keyloggers, crash-on-load exploits, or anything intentionally harmful)
+- No spam, placeholder themes, or clearly unfinished work submitted as complete
+- No impersonating other contributors or theme authors
+- Keep your `AUTHOR.md` relevant to Discord theming — no unrelated promotions
+
+The repo owner reserves the right to remove any content and revoke contributor access at any time for violations of these policies.
 
 ---
 
