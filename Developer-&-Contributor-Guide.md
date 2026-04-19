@@ -117,6 +117,8 @@ Your Name Themes/
 | `raw.githubusercontent.com/Silverfox0338/discord-themes/…` | Yes |
 | Imgur, Discord CDN, personal servers, or any other external host | **No** |
 
+This exists for two reasons: external hosts like Imgur are blocked in parts of the EU (Germany and others), which means your theme's background would just be broken for those users. GitHub raw URLs work everywhere. It also protects against external hosts going down or purging images after your theme is merged.
+
 **How to host an image here:**
 1. Place the image file inside your theme subfolder (e.g. `Your Name Themes/Cool Theme/bg.png`)
 2. Get the raw URL with:
