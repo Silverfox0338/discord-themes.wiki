@@ -1,6 +1,6 @@
 # Developer & Contributor Guide
 
-Everything you need to know to submit a theme, understand the project structure, and work with the tooling.
+Everything you need to submit a theme, understand the project structure, and work with the tooling.
 
 ---
 
@@ -12,6 +12,7 @@ Everything you need to know to submit a theme, understand the project structure,
 - [Folder Structure](#folder-structure)
 - [Theme File Format](#theme-file-format)
 - [AUTHOR.md — Your Profile Page](#authormd--your-profile-page)
+- [Image Hosting](#image-hosting)
 - [Auto-Merge Rules](#auto-merge-rules)
 - [themecmd Reference](#themecmd-reference)
 - [Common Issues](#common-issues)
@@ -20,16 +21,14 @@ Everything you need to know to submit a theme, understand the project structure,
 
 ## Quick Start
 
-New here? This is all you need to do.
+Follow these steps in order. Each one links to the relevant detail section if you need more.
 
-1. **Fork** the repo and clone it locally
-2. **Create your contributor folder** — must be named `Your Name Themes` — see [Folder Structure](#folder-structure)
-3. **Scaffold your theme** with `.\themecmd.cmd new-theme` or create the CSS file manually — see [Theme File Format](#theme-file-format)
-4. **Host any images** in your theme subfolder and use the raw GitHub URL — see [Image Hosting](#image-hosting)
-5. **Optionally add** an `AUTHOR.md` to your contributor folder root — see [AUTHOR.md](#authormd--your-profile-page)
-6. **Open a Pull Request** against `main` — the bot validates it automatically and posts a comment if anything needs fixing
-
-> First time submitting? Your PR won't auto-merge — the repo owner will review it manually. Once approved, all future PRs from you auto-merge. You can [open an issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) to introduce yourself if you'd like, but it's not required — just submit your PR and it'll get reviewed.
+1. **Fork and clone the repo** — fork on GitHub, then `git clone https://github.com/YOUR_USERNAME/discord-themes.git`
+2. **Create your contributor folder** — must be named `Your Name Themes` (plural, space before Themes). See [Folder Structure](#folder-structure).
+3. **Create a theme subfolder and CSS file** — CSS goes inside a named subfolder, never directly in your contributor folder. Use `.\themecmd.cmd new-theme` to scaffold it, or create it manually with the required [metadata header](#theme-file-format).
+4. **Host your images here** — if your theme uses background images, they must be uploaded to this repo. External hosts are blocked. See [Image Hosting](#image-hosting).
+5. **Optionally add AUTHOR.md** — a short profile in your contributor folder root. See [AUTHOR.md — Your Profile Page](#authormd--your-profile-page).
+6. **Open a Pull Request against `main`** — the bot validates automatically. If anything fails it posts a comment explaining the fix. First-time submissions need manual approval from the repo owner — [open an issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) to introduce yourself.
 
 ---
 
@@ -40,11 +39,13 @@ New here? This is all you need to do.
 - Discord with **BetterDiscord** or **Vencord** installed for testing
 - Git installed locally (recommended)
 
+You must be an **approved contributor** to have your theme auto-merged. If this is your first submission, open an [issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) introducing yourself and the repo owner will add you. After that, your future PRs auto-merge once validation passes.
+
 ---
 
 ## Content Policy
 
-All themes submitted to this repo must follow these rules. Violating them can result in your theme being removed and your contributor access being revoked.
+All themes must follow these rules. Violations can result in theme removal and contributor access being revoked.
 
 ### NSFW content
 
@@ -66,17 +67,17 @@ Themes containing NSFW content (nudity, sexually explicit imagery, graphic viole
 - No impersonating other contributors or theme authors
 - Keep your `AUTHOR.md` relevant to Discord theming — no unrelated promotions
 
-The repo owner reserves the right to remove any content and revoke contributor access at any time for violations of these policies.
+The repo owner reserves the right to remove any content and revoke contributor access at any time.
 
 ---
 
 ## Folder Structure
 
-Each contributor owns one top-level folder. All your themes and your optional profile file live inside it.
+Each contributor owns exactly one top-level folder. All your themes and your optional profile file live inside it.
 
 ```
 discord-themes/
-├── Silver Themes/              ← contributor folder
+├── Silver Themes/              ← contributor folder (Your Name Themes)
 │   ├── AUTHOR.md               ← optional profile file (must be this exact name)
 │   └── My Theme/               ← theme subfolder (one per theme)
 │       ├── my-theme.css        ← theme CSS (required)
@@ -97,11 +98,13 @@ discord-themes/
 | `.png` `.gif` `.jpg` `.webp` `.svg` | Inside a theme subfolder | Not at your contributor folder root |
 | Any other type | Not allowed | Contact the repo owner if you need an exception |
 
+**Do not edit** `README.md`, `theme-authors.json`, `scripts/`, or `.github/` — these are managed automatically and your changes will be overwritten or blocked.
+
 ---
 
 ## Theme File Format
 
-Every theme must be a `.css` file with a metadata header block at the top. This block drives the README and the doctor check.
+Every theme must be a `.css` file with a metadata header block at the top. All four fields are required.
 
 ```css
 /**
@@ -121,89 +124,102 @@ Every theme must be a `.css` file with a metadata header block at the top. This 
 | `@version` | Yes | Semantic version, start at `1.0.0` |
 | `@description` | Yes | One or two sentences describing the theme |
 
-Missing any of these will cause the doctor to warn.
+Missing any of these will cause the doctor check to warn.
 
-### Install URL
+### Raw install URL
 
-Users install themes via the raw GitHub URL — no downloading required. Once your theme is merged the URL will be:
+Once your theme is merged, users install it via the raw GitHub URL — no downloading required:
 
 ```
 https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Your%20Name%20Themes/Your%20Theme/your-theme.css
 ```
 
-Get the exact URL for any file using:
+Get the exact URL for any file with:
 
 ```bat
 .\themecmd.cmd png-url "Your Name Themes\Your Theme\your-theme.css"
 ```
 
-### Preview Images
+### Preview images
 
-Add a `.png`, `.gif`, or `.jpg` inside your theme's subfolder to include a preview in the README:
+Add a `.png`, `.gif`, or `.jpg` inside your theme subfolder to include a preview in the README. Name it anything — the generator picks it up automatically.
 
+---
+
+## AUTHOR.md — Your Profile Page
+
+You can include an `AUTHOR.md` file directly in your contributor folder root. This is optional but encouraged — it shows up as a **Profile** link next to your name in the README.
+
+### The H1 heading is your display name
+
+The first `#` heading in your `AUTHOR.md` is automatically used as your display name in `theme-authors.json` and the README. This is how the repo knows what name to show next to your themes.
+
+```markdown
+# Silverfox0338
 ```
-Your Name Themes/
-└── Cool Theme/
-    ├── cool-theme.css
-    └── preview.png
+
+**Rules for the H1 heading:**
+- It is **required** — AUTHOR.md without an H1 heading will be blocked in PR validation
+- It must be **24 characters or fewer** — longer names are blocked
+- It should be your author name or handle, not a sentence or description
+
+If your AUTHOR.md has no H1 heading, or your heading is too long, your PR will be blocked with an explanation.
+
+### What to include
+
+- A short bio or introduction
+- Links to your other Discord themes or related work
+- Links to your personal site, portfolio, or social profiles (Discord theme related)
+- Any shoutouts
+
+### Template
+
+```markdown
+# Your Name
+
+Discord theme designer. Short bio here.
+
+## My Themes
+- [Theme Name](https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Your%20Name%20Themes/Theme%20Name/theme-name.css)
+
+## Links
+- [GitHub](https://github.com/yourusername)
 ```
 
-### Image Hosting
+### Rules
 
-**All images referenced inside your CSS must be hosted in this repository.** External hosts are not allowed.
+- The file **must** be named exactly `AUTHOR.md` — any other name will be flagged and blocked
+- It must not be empty
+- The H1 heading is required and must be 24 characters or fewer
+- Keep it relevant — no unrelated promotions or spam
+- It goes in your contributor folder root, not inside a theme subfolder
+
+---
+
+## Image Hosting
+
+**All images referenced inside your CSS must be hosted in this GitHub repository.** External image hosts are not allowed.
 
 | Host | Allowed |
 |---|---|
 | `raw.githubusercontent.com/Silverfox0338/discord-themes/…` | Yes |
 | Imgur, Discord CDN, personal servers, or any other external host | **No** |
 
-External hosts like Imgur are blocked in parts of the EU, which means your theme's background would be broken for those users. GitHub raw URLs work everywhere and won't disappear.
+External hosts like Imgur are blocked in parts of the EU (Germany and others), which means your theme's background would just be broken for those users. GitHub raw URLs work everywhere. It also protects against external hosts going down after your theme is merged.
 
 **How to host an image here:**
-1. Place the image inside your theme subfolder — e.g. `Your Name Themes/Cool Theme/bg.png`
+
+1. Place the image file inside your theme subfolder — e.g. `Your Name Themes/Cool Theme/bg.png`
 2. Get the raw URL:
    ```bat
    .\themecmd.cmd png-url "Your Name Themes\Cool Theme\bg.png"
    ```
-3. Use it in your CSS:
+3. Use that URL in your CSS:
    ```css
    --background-image: url("https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/Your%20Name%20Themes/Cool%20Theme/bg.png");
    ```
 
-PRs containing external image URLs will be **automatically blocked**. If you don't use background images you don't need to add any image files at all.
-
----
-
-## AUTHOR.md — Your Profile Page
-
-You can include an `AUTHOR.md` file directly in your contributor folder root. Optional but encouraged.
-
-**What to include:**
-- A short bio or introduction
-- Links to your other Discord themes or related work
-- Links to your personal site, portfolio, or social profiles (Discord theme community related)
-- Any shoutouts — just keep the repo in mind and consider linking back to it
-
-**Rules:**
-- Keep it relevant — this isn't a general social media profile
-- Only promote work related to Discord theming or design
-- No spam, no unrelated content
-- Must be named exactly `AUTHOR.md` — any other name will be flagged by the doctor and blocked in PRs
-
-**Example:**
-
-```markdown
-# 8Bit
-
-Discord theme designer. I make anime-inspired themes for BetterDiscord and Vencord.
-
-## My Themes
-- [Dr. Stone](https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/8Bit%20Themes/Dr.%20Stone/dr.stone.css)
-- [Hello World](https://raw.githubusercontent.com/Silverfox0338/discord-themes/main/8Bit%20Themes/Hello%20World/Hello%20World.css)
-
-## Links
-- [GitHub](https://github.com/8-bitStudio)
-```
+PRs containing external image URLs in CSS are **automatically blocked** and the offending URLs are reported in the PR comment. If you don't use any background images, you don't need to add any image files at all.
 
 ---
 
@@ -215,8 +231,9 @@ Every pull request is validated automatically.
 
 | Scenario | Result |
 |---|---|
-| Collaborator adds/edits/deletes files in their own folder | Auto-merged |
-| Collaborator adds files to a new unregistered folder | Auto-merged, folder registered automatically |
+| Registered contributor adds/edits/deletes files in their own folder | Auto-merged |
+| Registered contributor adds files to a new unregistered folder | Auto-merged, folder registered automatically |
+| GitHub collaborator touches their own folder | Auto-merged |
 
 ### What gets blocked
 
@@ -225,12 +242,15 @@ Every pull request is validated automatically.
 | `README.md` modified | Auto-generated — edits are overwritten on merge |
 | `theme-authors.json`, `scripts/`, `.github/` modified | Protected files, owner-only |
 | Editing another contributor's folder | Ownership violation |
+| One GitHub user opening a PR for two different top-level folders | Each contributor may only own one folder |
 | `.css` file directly in contributor folder root | Must be inside a theme subfolder |
 | `.md` file inside a theme subfolder | Must be at contributor folder root only |
 | `.md` file not named `AUTHOR.md` | Must use the exact filename `AUTHOR.md` |
 | Images or other files at contributor folder root | Must be inside a theme subfolder |
-| Unsupported file type (anything not `.css`, `.md`, `.png`, `.gif`, `.jpg`, `.jpeg`, `.webp`, `.svg`) | Not allowed |
-| Not a collaborator | Flagged for manual review |
+| Folder name doesn't end with ` Themes` | Naming convention required |
+| Unsupported file type | Only `.css`, `.md`, `.png`, `.gif`, `.jpg`, `.jpeg`, `.webp`, `.svg` are allowed |
+| External image URL in CSS | Must be hosted in this repo |
+| Not a registered contributor | Flagged for manual review |
 
 When a PR is blocked, a comment explains exactly what went wrong and how to fix it.
 
@@ -263,20 +283,20 @@ Checks all theme folders for valid CSS metadata headers, `AUTHOR.md` naming, and
 .\themecmd.cmd doctor "Silver Themes"
 .\themecmd.cmd doctor "8Bit Themes"
 ```
-Runs the same checks but only for the specified contributor folder. Useful when you only want to validate your own work before submitting.
+Runs the same checks but only for the specified contributor folder.
 
 **Scaffold a new theme (interactive):**
 ```bat
 .\themecmd.cmd new-theme
 ```
-Walks you through creating a new CSS file with the correct metadata header. Prompts for name, author, version, description, and target folder — then generates a complete starter template with color variables, background properties, and font settings already wired up.
+Prompts for name, author, version, description, and target folder — generates a complete starter template with color variables, background properties, and font settings.
 
 **Scaffold a new theme (non-interactive):**
 ```bat
 .\themecmd.cmd new-theme -Name "My Theme" -Author "YourName" -Folder "Your Name Themes"
 .\themecmd.cmd new-theme -Name "My Theme" -Author "YourName" -Version "1.0.0" -Description "A cool theme" -Folder "Your Name Themes" -FileName "my-theme.css"
 ```
-Any omitted parameters fall back to interactive prompts. Useful for scripting or when you already know all the values.
+Any omitted parameters fall back to interactive prompts.
 
 > **Note:** The generated template includes `url("https://i.imgur.com/YOUR_IMAGE.jpg")` as a placeholder. You **must** replace this with a raw GitHub URL before submitting — external image URLs will be blocked in PR validation.
 
@@ -284,7 +304,7 @@ Any omitted parameters fall back to interactive prompts. Useful for scripting or
 ```bat
 .\themecmd.cmd png-url "Silver Themes\Legoshi\legoshi.png"
 ```
-Returns the `raw.githubusercontent.com` URL. Works for any file in the repo, not just images — use it to get the install URL for your CSS file too.
+Returns the `raw.githubusercontent.com` URL. Works for any file — use it for CSS install URLs too.
 
 **Help:**
 ```bat
@@ -309,13 +329,13 @@ Use a path relative to the repo root, not an absolute path:
 ```
 
 **Doctor reports `WARN` on my theme**
-Your CSS header is missing one or more required fields (`@name`, `@author`, `@version`, `@description`). Add them and re-run. Also check if your `AUTHOR.md` is empty or misnamed.
+Your CSS header is missing one or more required fields (`@name`, `@author`, `@version`, `@description`). Add them and re-run.
 
 **Doctor reports `WARN` about AUTHOR.md**
-Either your markdown file isn't named exactly `AUTHOR.md` (rename it) or it exists but is empty (add some content).
+Either your file isn't named exactly `AUTHOR.md` (rename it) or it exists but is empty (add some content).
 
 **My PR was blocked for a file structure issue**
-See the [Auto-Merge Rules](#auto-merge-rules) table above. The most common causes:
+See the [Auto-Merge Rules](#auto-merge-rules) table. Most common causes:
 - CSS placed directly in your contributor folder instead of a theme subfolder
 - A `.md` file named something other than `AUTHOR.md`
 - An image placed at your contributor folder root instead of inside a theme subfolder
@@ -326,5 +346,8 @@ Remove `README.md` from your PR entirely — it regenerates automatically on mer
 **My PR was blocked for touching another folder**
 Each contributor owns exactly one folder. If you want to suggest a change to another theme, [open an issue](https://github.com/Silverfox0338/discord-themes/issues/new/choose) and tag the folder owner.
 
-**I'm not a collaborator and my PR is sitting there**
+**My PR was blocked for an external image URL**
+Replace the external URL with a raw GitHub URL pointing to an image inside this repo. See [Image Hosting](#image-hosting).
+
+**I'm not a registered contributor and my PR is sitting there**
 Expected — the repo owner has been notified and will review manually. No action needed on your end.
