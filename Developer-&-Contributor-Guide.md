@@ -161,9 +161,10 @@ The first `#` heading in your `AUTHOR.md` is automatically used as your display 
 **Rules for the H1 heading:**
 - It is **required** — AUTHOR.md without an H1 heading will be blocked in PR validation
 - It must be **24 characters or fewer** — longer names are blocked
+- It must be **unique across the entire repo** — the comparison is case-insensitive, so if `8Bit` is already registered, `8BIT`, `8bit`, and `8BiT` are all blocked too
 - It should be your author name or handle, not a sentence or description
 
-If your AUTHOR.md has no H1 heading, or your heading is too long, your PR will be blocked with an explanation.
+If your AUTHOR.md has no H1 heading, your heading is too long, or the name is already taken, your PR will be blocked with an explanation.
 
 ### What to include
 
